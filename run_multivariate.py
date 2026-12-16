@@ -68,7 +68,7 @@ def run_debug_mode():
     
     try:
         # Import after dependencies are checked
-        from data_loader_univariate_robust import test_data_loading
+        from data_loader_multivariate_robust import test_data_loading
         test_data_loading()
     except Exception as e:
         print(f"Debug mode failed: {e}")
@@ -97,14 +97,14 @@ def run_quick_test():
         
         # Test data loader
         print("Testing data loader...")
-        from data_loader_univariate_robust import load_synthetic_dataset
+        from data_loader_multivariate_robust import load_synthetic_dataset
         test_data = load_synthetic_dataset("Test", n_samples=10, seq_len=50)
         print(f"  ✓ Data loader: {test_data['data'].shape}")
         
         # Test model creation
         print("Testing model creation...")
-        from config_univariate import config
-        from models_univariate import create_model
+        from config_multivariate import config
+        from models_multivariate import create_model
         
         # Create a simple model
         generator, discriminator = create_model("bifurcation_gan", config.latent_dim, config)
@@ -121,7 +121,7 @@ def run_quick_test():
 
 def list_datasets_and_models():
     """List available datasets and models"""
-    from config_univariate import config
+    from config_multivariate import config
     
     # print("\n" + "=" * 80)
     # print("AVAILABLE DATASETS")
@@ -171,16 +171,16 @@ def run_single_experiment(model_type: str, dataset_name: str, epochs: int):
     print("=" * 80)
     
     # Update config
-    from config_univariate import config
+    from config_multivariate import config
     config.epochs = epochs
     config.dataset_names = [dataset_name]
     
     # Run pipeline
-    from main_univariate_pipeline import UnivariateAugmentationPipeline
+    from main_multivariate_pipeline import UnivariateAugmentationPipeline
     pipeline = UnivariateAugmentationPipeline(config)
     
     # Load datasets with robust loader
-    from data_loader_univariate_robust import load_robust_datasets
+    from data_loader_multivariate_robust import load_robust_datasets
     pipeline.datasets = load_robust_datasets(config, use_synthetic_fallback=True)
     
     # Train model
@@ -198,7 +198,7 @@ def run_ablation_study(dataset_name: str):
     print(f"ABLATION STUDY: {dataset_name}")
     print("=" * 80)
     
-    from config_univariate import config
+    from config_multivariate import config
     
     # Test different configurations
     configurations = [
@@ -322,18 +322,18 @@ def main():
     
     elif args.mode == 'full':
         # Import and run full pipeline
-        from main_univariate_pipeline import UnivariateAugmentationPipeline
-        from config_univariate import config
+        from main_multivariate_pipeline import UnivariateAugmentationPipeline
+        from config_multivariate import config
         
         pipeline = UnivariateAugmentationPipeline(config)
         pipeline.run_full_pipeline()
     
     elif args.mode == 'benchmark':
         # Run benchmark with synthetic datasets
-        from config_univariate import config
+        from config_multivariate import config
         config.dataset_names = ['TestDataset1', 'TestDataset2', 'TestDataset3']
         
-        from main_univariate_pipeline import UnivariateAugmentationPipeline
+        from main_multivariate_pipeline import UnivariateAugmentationPipeline
         pipeline = UnivariateAugmentationPipeline(config)
         pipeline.benchmark_all_models(n_runs=2)
     

@@ -26,7 +26,7 @@ def debug_simple():
     # Test data generation
     print("\n2. Testing synthetic data generation...")
     try:
-        from data_loader_univariate_robust import load_synthetic_dataset
+        from data_loader_multivariate_robust import load_synthetic_dataset
         data = load_synthetic_dataset("Test", n_samples=10, seq_len=50)
         print(f"  ✓ Generated data: {data['data'].shape}")
     except Exception as e:
@@ -36,8 +36,8 @@ def debug_simple():
     # Test model creation
     print("\n3. Testing model creation...")
     try:
-        from config_univariate import config
-        from models_univariate import create_model
+        from config_multivariate import config
+        from models_multivariate import create_model
         
         # Create simple config
         config.seq_len = 50
@@ -54,7 +54,7 @@ def debug_simple():
     # Test training step
     print("\n4. Testing training step...")
     try:
-        from gan_framework_univariate import create_gan_framework
+        from gan_framework_multivariate import create_gan_framework
         
         gan = create_gan_framework("vanilla_gan", config)
         #vanilla_gan, wgan, wgan_gp, tts_gan, tts_wgan_gp, sig_wgan, sig_cwgan
@@ -79,8 +79,8 @@ if __name__ == "__main__":
     
     if success:
         print("\nNext steps:")
-        print("1. Clean cache: python run_univariate.py --clean-cache")
-        print("2. Run debug: python run_univariate.py --debug")
-        print("3. Test training: python run_univariate.py --mode train --model vanilla_gan --dataset TestDataset --epochs 3")
+        print("1. Clean cache: python run_multivariate.py --clean-cache")
+        print("2. Run debug: python run_multivariate.py --debug")
+        print("3. Test training: python run_multivariate.py --mode train --model vanilla_gan --dataset TestDataset --epochs 3")
     else:
         print("\nDebug failed. Check your installation.")

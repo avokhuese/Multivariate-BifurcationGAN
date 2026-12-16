@@ -11,9 +11,9 @@ from typing import Tuple, List, Optional, Dict, Any
 import warnings
 warnings.filterwarnings('ignore')
 
-from models_univariate import create_model
-from baseline_models_univariate import create_baseline_model
-from config_univariate import config
+from models_multivariate import create_model
+from baseline_models_multivariate import create_baseline_model
+from config_multivariate import config
 
 class AdvancedUnivariateGAN:
     """Advanced GAN framework supporting multiple architectures"""
@@ -74,7 +74,7 @@ class AdvancedUnivariateGAN:
         
     #     # For baseline models that have their own wrappers
     #     if self.model_type in ["vanilla_gan", "wgan"]:
-    #         # These use simple wrappers from baseline_models_univariate
+    #         # These use simple wrappers from baseline_models_multivariate
     #         gan_model = create_baseline_model(self.model_type, self.config)
     #         self.generator = gan_model.generator
     #         self.discriminator = gan_model.discriminator
@@ -105,7 +105,7 @@ class AdvancedUnivariateGAN:
         if self.model_type in baseline_models:
             print(f"  Using baseline model wrapper for {self.model_type}")
             try:
-                from baseline_models_univariate import create_baseline_model
+                from baseline_models_multivariate import create_baseline_model
                 gan_model = create_baseline_model(self.model_type, self.config)
                 
                 # Extract models from the baseline wrapper

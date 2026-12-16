@@ -7,8 +7,8 @@ import torch.nn as nn
 import torch.optim as optim
 import numpy as np
 import matplotlib.pyplot as plt
-from data_loader_univariate_robust import load_synthetic_dataset
-from config_univariate_test import config
+from data_loader_multivariate_robust import load_synthetic_dataset
+from config_multivariate_test import config
 
 # Create a minimal generator for testing
 class SimpleBifurcationGenerator(nn.Module):

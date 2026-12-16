@@ -12,7 +12,7 @@ def test_gan_initialization():
     print("TESTING GAN FRAMEWORK INITIALIZATION")
     print("=" * 60)
     
-    from config_univariate import config
+    from config_multivariate import config
     
     # Test with simplified config
     config.seq_len = 50
@@ -35,7 +35,7 @@ def test_gan_initialization():
         print(f"\nTesting {model_type}...")
         
         try:
-            from gan_framework_univariate import create_gan_framework
+            from gan_framework_multivariate import create_gan_framework
             
             # Create GAN
             gan = create_gan_framework(model_type, config)
@@ -109,7 +109,7 @@ if __name__ == "__main__":
     if success:
         print("\n✅ ALL GAN MODELS INITIALIZED SUCCESSFULLY!")
         print("\nYou can now run:")
-        print("  python run_univariate.py --mode train --model vanilla_gan --dataset TestDataset --epochs 5")
+        print("  python run_multivariate.py --mode train --model vanilla_gan --dataset TestDataset --epochs 5")
     else:
         print("\n❌ SOME MODELS FAILED TO INITIALIZE")
         print("\nTry running with minimal setup:")
