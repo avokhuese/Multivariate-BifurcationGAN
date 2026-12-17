@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
 from typing import Tuple, List, Optional, Dict, Any
-from config_univariate import config
+from config_multivariate import config
 
 # ===================== BIFURCATION DYNAMICS LAYERS =====================
 
@@ -527,37 +527,37 @@ def create_model(model_type: str, latent_dim: int, config: Any) -> Tuple[nn.Modu
         discriminator = OscillatoryBifurcationDiscriminator(config)
     
     elif model_type == "vanilla_gan":
-        from baseline_models_univariate import VanillaGenerator, VanillaDiscriminator
+        from baseline_models_multivariate import VanillaGenerator, VanillaDiscriminator
         generator = VanillaGenerator(latent_dim, config)
         discriminator = VanillaDiscriminator(config)
     
     elif model_type == "wgan":
-        from baseline_models_univariate import WGANGenerator, WGANDiscriminator
+        from baseline_models_multivariate import WGANGenerator, WGANDiscriminator
         generator = WGANGenerator(latent_dim, config)
         discriminator = WGANDiscriminator(config)
     
     elif model_type == "wgan_gp":
-        from baseline_models_univariate import WGANGPGenerator, WGANGPDiscriminator
+        from baseline_models_multivariate import WGANGPGenerator, WGANGPDiscriminator
         generator = WGANGPGenerator(latent_dim, config)
         discriminator = WGANGPDiscriminator(config)
     
     elif model_type == "tts_gan":
-        from baseline_models_univariate import TTSGenerator, TTSDiscriminator
+        from baseline_models_multivariate import TTSGenerator, TTSDiscriminator
         generator = TTSGenerator(latent_dim, config)
         discriminator = TTSDiscriminator(config)
     
     elif model_type == "tts_wgan_gp":
-        from baseline_models_univariate import TTSWGANGPGenerator, TTSWGANGPDiscriminator
+        from baseline_models_multivariate import TTSWGANGPGenerator, TTSWGANGPDiscriminator
         generator = TTSWGANGPGenerator(latent_dim, config)
         discriminator = TTSWGANGPDiscriminator(config)
     
     elif model_type == "sig_wgan":
-        from baseline_models_univariate import SigWGANGenerator, SigWGANDiscriminator
+        from baseline_models_multivariate import SigWGANGenerator, SigWGANDiscriminator
         generator = SigWGANGenerator(latent_dim, config)
         discriminator = SigWGANDiscriminator(config)
     
     elif model_type == "sig_cwgan":
-        from baseline_models_univariate import SigCWGANGenerator, SigCWGANDiscriminator
+        from baseline_models_multivariate import SigCWGANGenerator, SigCWGANDiscriminator
         generator = SigCWGANGenerator(latent_dim, config)
         discriminator = SigCWGANDiscriminator(config)
     

@@ -10,9 +10,9 @@ import seaborn as sns
 from typing import Dict, List, Tuple, Any, Optional
 import warnings
 warnings.filterwarnings('ignore')
-from data_loader_univariate_fixed import load_datasets_for_pipeline, analyze_fixed_dataset_shapes
-#from data_loader_univariate_fixed import load_and_reshape_aeon_datasets_robust, analyze_fixed_dataset_shapes
-from config_univariate import config
+from data_loader_multivariate_fixed import load_datasets_for_pipeline, analyze_fixed_dataset_shapes
+#from data_loader_multivariate_fixed import load_and_reshape_aeon_datasets_robust, analyze_fixed_dataset_shapes
+from config_multivariate import config
 
 # Set plotting style
 #plt.style.use('whitegrid')
@@ -238,7 +238,7 @@ class DatasetDebugger:
         print(f"DATA LOADER VALIDATION: {dataset_name}")
         print("=" * 80)
         
-        from data_loader_univariate_fixed import prepare_dataset_with_fixed_size, safe_prepare_dataset
+        from data_loader_multivariate_fixed import prepare_dataset_with_fixed_size, safe_prepare_dataset
         
         if dataset_name not in self.datasets:
             print(f"Dataset '{dataset_name}' not found!")

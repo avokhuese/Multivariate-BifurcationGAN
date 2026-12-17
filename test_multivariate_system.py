@@ -13,8 +13,8 @@ def test_metrics_stability():
     """Test that metrics computation is stable - FIXED VERSION"""
     print("\nTesting metrics stability...")
     
-    from config_univariate import config
-    from evaluation_univariate import UnivariateTimeSeriesEvaluator
+    from config_multivariate import config
+    from evaluation_multivariate import UnivariateTimeSeriesEvaluator
     
     evaluator = UnivariateTimeSeriesEvaluator(config)
     
@@ -99,21 +99,21 @@ def test_minimal_system():
     print("Testing minimal univariate system...")
     
     # 1. Test config
-    from config_univariate import config
+    from config_multivariate import config
     print(f"✓ Config loaded: {len(config.dataset_names)} datasets")
     
     # 2. Test synthetic data generation
-    from data_loader_univariate_robust import load_synthetic_dataset
+    from data_loader_multivariate_robust import load_synthetic_dataset
     synth_data = load_synthetic_dataset("Test", n_samples=100, seq_len=50)
     print(f"✓ Synthetic data: {synth_data['data'].shape}")
     
     # 3. Test model creation
-    from models_univariate import create_model
+    from models_multivariate import create_model
     generator, discriminator = create_model("bifurcation_gan", config.latent_dim, config)
     print(f"✓ Models created: G={generator}, D={discriminator}")
     
     # 4. Test data loader
-    from data_loader_univariate_robust import create_robust_dataloaders
+    from data_loader_multivariate_robust import create_robust_dataloaders
     try:
         train_loader, val_loader, test_loader, scaler = create_robust_dataloaders(
             synth_data, config
@@ -124,7 +124,7 @@ def test_minimal_system():
         return False
     
     # 5. Test training step
-    from gan_framework_univariate import create_gan_framework
+    from gan_framework_multivariate import create_gan_framework
     try:
         gan = create_gan_framework("bifurcation_gan", config)
         print(f"✓ GAN framework created")
@@ -148,7 +148,7 @@ def test_minimal_system():
         return False
     
     # 6. Test evaluation
-    from evaluation_univariate import UnivariateTimeSeriesEvaluator
+    from evaluation_multivariate import UnivariateTimeSeriesEvaluator
     try:
         evaluator = UnivariateTimeSeriesEvaluator(config)
         print(f"✓ Evaluator created")
@@ -171,11 +171,11 @@ if __name__ == "__main__":
     success = test_minimal_system()
     if success:
         print("\n✅ System is working! You can now run:")
-        print("  python run_univariate.py --setup    # Setup environment")
-        print("  python run_univariate.py --test     # Run full test")
-        print("  python run_univariate.py --debug    # Debug data loading")
-        print("  python run_univariate.py --list     # List datasets and models")
+        print("  python run_multivariate.py --setup    # Setup environment")
+        print("  python run_multivariate.py --test     # Run full test")
+        print("  python run_multivariate.py --debug    # Debug data loading")
+        print("  python run_multivariate.py --list     # List datasets and models")
         print("\nTo train a model:")
-        print("  python run_univariate.py --mode train --model bifurcation_gan --dataset TestDataset --epochs 50")
+        print("  python run_multivariate.py --mode train --model bifurcation_gan --dataset TestDataset --epochs 50")
     else:
         print("\n❌ System test failed. Please check dependencies.")

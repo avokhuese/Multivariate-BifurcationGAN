@@ -23,9 +23,9 @@ warnings.filterwarnings('ignore')
 
 # Import your existing modules
 try:
-    from config_univariate import config
-    from data_loader_univariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
-    from gan_framework_univariate import create_gan_framework
+    from config_multivariate import config
+    from data_loader_multivariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
+    from gan_framework_multivariate import create_gan_framework
 except ImportError as e:
     print(f"Warning: Could not import some modules: {e}")
     print("Creating minimal versions...")

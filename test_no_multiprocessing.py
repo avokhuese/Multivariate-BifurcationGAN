@@ -11,7 +11,7 @@ def test_without_multiprocessing():
     print("Testing without multiprocessing...")
     
     # Import and modify config
-    from config_univariate import config
+    from config_multivariate import config
     
     # Disable multiprocessing for testing
     config.num_workers = 0
@@ -22,7 +22,7 @@ def test_without_multiprocessing():
     print(f"Config: workers={config.num_workers}, batch_size={config.batch_size}")
     
     # Test data loading
-    from data_loader_univariate_fixed import load_datasets_for_pipeline
+    from data_loader_multivariate_fixed import load_datasets_for_pipeline
     datasets = load_datasets_for_pipeline(config)
     
     if datasets:
@@ -30,19 +30,19 @@ def test_without_multiprocessing():
         
         # Test training
         try:
-            from main_univariate_pipeline import UnivariateAugmentationPipeline
+            from main_multivariate_pipeline import UnivariateAugmentationPipeline
             pipeline = UnivariateAugmentationPipeline(config)
             pipeline.datasets = datasets
             
             # Run a quick training test
-            from gan_framework_univariate import create_gan_framework
+            from gan_framework_multivariate import create_gan_framework
             gan = create_gan_framework("vanilla_gan", config)
             
             print("✓ Created GAN framework")
             
             # Test with one batch
             dataset_name = list(datasets.keys())[0]
-            from data_loader_univariate_fixed import safe_prepare_dataset
+            from data_loader_multivariate_fixed import safe_prepare_dataset
             train_loader, _, _, _ = safe_prepare_dataset(datasets[dataset_name], config)
             
             batch = next(iter(train_loader))

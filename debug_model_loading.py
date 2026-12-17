@@ -9,8 +9,8 @@ import glob
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config_univariate import config
-from gan_framework_univariate import create_gan_framework
+from config_multivariate import config
+from gan_framework_multivariate import create_gan_framework
 from model_loader_utils import find_best_checkpoint, load_model_checkpoint
 
 def debug_all_models():

@@ -18,7 +18,7 @@ warnings.filterwarnings('ignore')
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config_univariate import config
+from config_multivariate import config
 
 class TrainingLossPlotter:
     """Plotter for training losses across all models and datasets"""

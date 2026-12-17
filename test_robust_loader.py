@@ -6,8 +6,8 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config_univariate import config
-from data_loader_univariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
+from config_multivariate import config
+from data_loader_multivariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
 
 def test_robust_loader():
     print("Testing robust data loader...")

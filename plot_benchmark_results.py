@@ -19,9 +19,9 @@ warnings.filterwarnings('ignore')
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from config_univariate import config
-from data_loader_univariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
-from gan_framework_univariate import create_gan_framework
+from config_multivariate import config
+from data_loader_multivariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
+from gan_framework_multivariate import create_gan_framework
 
 class TrainedModelsPlotter:
     """Plotter for trained GAN models across 15 datasets"""

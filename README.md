@@ -1,247 +1,118 @@
-## BifurcationGAN: Advanced Time Series Augmentation Framework for Multivariate and Univariate Data
+# Multivariate BifurcationGAN
 
-## 📋 Title
-**BifurcationGAN: A generative adversarial network framework for multivariate time series augmentation informed by hopf bifurcation dynamics**
+A GAN for **multivariate time-series augmentation** whose generator follows **Hopf-bifurcation dynamics**: a learnable bifurcation parameter lets the model represent both steady and oscillatory regimes. This repository benchmarks it against standard GAN baselines on 15 datasets from the [aeon](https://www.aeon-toolkit.org/) archive.
 
-## 📝 Description
+## Models
 
-This repository contains a comprehensive framework for time series data augmentation using novel Generative Adversarial Network architectures. The core innovation is the **BifurcationGAN**, which combines dynamical systems theory with deep learning to generate high-quality synthetic time series data. The study implements 4 state-of-the-art GAN variants for comprehensive benchmarking with the novel BifurcationGAN model with bifurcation dynamics:
+| Model | Role |
+|---|---|
+| **BifurcationGAN** | Proposed: Hopf-bifurcation dynamics in the generator |
+| Vanilla GAN, WGAN, WGAN-GP | GAN baselines |
+| TTS-GAN | Time-series GAN baseline |
 
-**Novel Architectures:**
-1. **BifurcationGAN** - GAN with Hopf bifurcation dynamics
+Datasets: BasicMotions, EigenWorms, Epilepsy, ERing, FingerMovements, HandMovementDirection, Handwriting, Heartbeat, JapaneseVowels, Libras, Lightning7, LSST, MotorImagery, NATOPS, Plane.
 
-**Benchmark Models:**
-1. Vanilla GAN
-2. WGAN (Wasserstein GAN)
-3. WGAN-GP (WGAN with Gradient Penalty)
-4. TTS-GAN (Time Series Synthesis GAN)
+## Quick start
 
-
-
-The framework supports both **multivariate** and **univariate** time series and is evaluated on 15+ diverse benchmark datasets from the aeon library.
-
-## 📊 Dataset Information
-
-### Multivariate Datasets (15)
-The framework supports 15 multivariate time series datasets from the aeon library:
-
-| Dataset | Samples | Features | Length | Domain |
-|---------|---------|----------|--------|--------|
-| BasicMotions | 80 | 6 | 100 | Human Activity |
-| EigenWorms | 259 | 6 | 17984 | Biology |
-| Epilepsy | 275 | 3 | 206 | Healthcare |
-| ERing | 300 | 4 | 65 | Gesture Recognition |
-| FaceDetection | 5890 | 144 | 62 | Computer Vision |
-| FingerMovements | 416 | 28 | 50 | Neuroscience |
-| HandMovementDirection | 234 | 10 | 400 | Gesture Recognition |
-| Handwriting | 150 | 3 | 152 | Handwriting Recognition |
-| Heartbeat | 409 | 61 | 405 | Healthcare |
-| JapaneseVowels | 640 | 12 | 29 | Speech Recognition |
-| Libras | 360 | 2 | 45 | Sign Language |
-| LSST | 4925 | 6 | 36 | Astronomy |
-| MotorImagery | 378 | 64 | 3000 | Neuroscience |
-| NATOPS | 360 | 24 | 51 | Gesture Recognition |
-| PEMS-SF | 440 | 963 | 144 | Traffic |
-
-
-## 💻 Code Information
-
-### Directory Structure
-
-# O-BGAN/
-- ├── config_multivariate.py # Configuration for multivariate experiments
-- ├── config_univariate.py # Configuration for univariate experiments
-- ├── data_loader_multivariate.py # Data loading for multivariate datasets
-- ├── data_loader_multivariate_fixed.py # Fixed-size data loader for multivariate
-- ├── data_loader_univariate.py # Data loading for univariate datasets
-- ├── data_loader_univariate_fixed.py # Fixed-size data loader for univariate
-- ├── models_multivariate.py # Multivariate GAN architectures
-- ├── models_univariate.py # Univariate GAN architectures
-- ├── baseline_models_multivariate.py # Baseline GAN implementations for multivariate
-- ├── baseline_models_univariate.py # Baseline GAN implementations for univariate
-- ├── gan_framework_multivariate.py # Training framework for multivariate
-- ├── gan_framework_univariate.py # Training framework for univariate
-- ├── evaluation_multivariate.py # Evaluation metrics for multivariate
-- ├── evaluation_univariate.py # Evaluation metrics for univariate
-- ├── training_dynamics.py # Training dynamics visualization
-- ├── ablation_study.py # Component ablation analysis
-- ├── visualizations.py # Publication-quality figure generation
-- ├── debug_dataset.py # Dataset debugging utilities
-- ├── main_multivariate_pipeline.py # Main pipeline for multivariate experiments
-- ├── main_univariate_pipeline.py # Main pipeline for univariate experiments
-- ├── run_multivariate.py # Entry point for multivariate experiments
-- ├── run_univariate.py # Entry point for univariate experiments
-- ├── run_ablation.py # Ablation study runner
-- ├── run_training_analysis.py # Training dynamics analysis
-- ├── generate_paper_figures.py # Paper figure generation
-- ├── requirements.txt # Dependencies
-- └── README.md # This file
-
-
-### Key Components
-
-#### Configuration (`config_*.py`)
-Central configuration management with dataclasses. Controls:
-- Model architectures (hidden dimensions, layers)
-- Bifurcation parameters (Hopf mu, omega, alpha, beta)
-- Training parameters (learning rates, batch sizes, epochs)
-- Evaluation metrics (FID, MMD, Wasserstein, ACF, PSD)
-- Dataset-specific parameters
-
-#### Data Loaders (`data_loader_*.py`)
-- **Adaptive sequence handling**: Pads or truncates sequences to fixed length
-- **Bifurcation-aware sampling**: Prioritizes dynamic regions of time series
-- **Multi-scale processing**: Handles datasets with varying lengths
-- **Caching system**: Saves preprocessed data for faster reloading
-- **Fallback generation**: Creates synthetic data when real data unavailable
-
-#### Model Architectures (`models_*.py`, `baseline_models_*.py`)
-
-**BifurcationGAN Components:**
-- `BifurcationDynamicsLayer`: Implements Hopf, pitchfork, saddle-node, and transcritical bifurcations
-- `HierarchicalNoiseGenerator`: Multi-scale noise generation
-
-**Novel Architectures:**
-- `BifurcationGenerator`: GAN with bifurcation dynamics in latent space
-- `BifurcationDiscriminator`: Multi-scale discriminator with bifurcation detection
-
-**Baseline Models:**
-- Vanilla GAN (MLP-based)
-- WGAN (Weight clipping)
-- WGAN-GP (Gradient penalty)
-- TTS-GAN (LSTM-based)
-
-
-#### Training Framework (`gan_framework_*.py`)
-- **Mixed precision training**: AMP support for faster training
-- **Gradient penalty**: WGAN-GP implementation
-- **History tracking**: Losses, gradient norms, Wasserstein distance
-- **Checkpointing**: Automatic model saving and loading
-- **Multi-seed support**: Statistical significance across runs
-- **Early stopping**: Prevents overfitting
-
-#### Evaluation (`evaluation_*.py`)
-**Distribution Metrics:**
-- Jensen-Shannon Divergence
-- Kolmogorov-Smirnov Statistic
-- Wasserstein Distance
-- Maximum Mean Discrepancy (MMD)
-
-**Temporal Metrics:**
-- Autocorrelation Function (ACF) Similarity
-- Power Spectral Density (PSD) Similarity
-- Cross-correlation Similarity
-
-**Quality Metrics:**
-- Fréchet Inception Distance (FID) for time series
-- Precision-Recall-Density (PRD)
-- Composite Score (weighted combination)
-
-**Bifurcation-Specific Metrics:**
-- Lyapunov Exponent Similarity
-- Phase Space Reconstruction Similarity
-- Poincaré Map Similarity
-
-#### Training Dynamics (`training_dynamics.py`)
-- Loss curves with confidence intervals
-- Gradient norm evolution
-- Failure rate analysis
-- Convergence speed comparison
-- Stability heatmaps
-- Comprehensive 4-panel dynamics figures
-
-#### Ablation Study (`ablation_study.py`)
-- Component contribution analysis
-- Statistical significance testing
-- p-value heatmaps
-- Radar charts for multi-metric comparison
-
-
-#### Visualizations (`visualizations.py`)
-Publication-quality figure generation:
-- Time series comparison plots
-- Distribution analysis (histograms + KDE)
-- Temporal dynamics (ACF, PSD, phase space)
-- Model comparison bar charts
-- Radar charts for multi-metric comparison
-- t-SNE manifold visualization
-- Bifurcation dynamics visualization
-
-## 🚀 Usage Instructions
-
-### Installation
-
-1. **Clone the repository**
- 
+```bash
 git clone https://github.com/avokhuese/Multivariate-BifurcationGAN.git
 cd Multivariate-BifurcationGAN
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
 
+python test_bifurcation_gan_minimal.py          # ~1 min smoke test on synthetic data
+python run_multivariate.py --list                 # available datasets and models
+python run_multivariate.py --mode train --dataset BasicMotions --model bifurcation_gan --epochs 100
+python main_multivariate_pipeline.py           # full benchmark (hours)
+```
 
-2. **Create virtual environment**
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+`run_multivariate.py --help` lists the other modes (evaluation, ablation, visualisation, export).
 
-3. **Install dependencies**
-   pip install -r requirements.txt
+## Repository layout
 
-## Quick Start and Full Benchmark
-python run_multivariate.py --debug
-python run_multivariate.py --test
-python run_multivariate.py
+| File | Purpose |
+|---|---|
+| `config_multivariate.py` | Datasets, architecture and training settings |
+| `models_multivariate.py`, `baseline_models_multivariate.py` | BifurcationGAN and baselines |
+| `gan_framework_multivariate.py` | Training framework |
+| `data_loader_multivariate*.py` | aeon loading, cleaning and windowing |
+| `evaluation_multivariate.py` | FID, MMD, precision/recall and quality metrics |
+| `main_multivariate_pipeline.py`, `run_multivariate.py` | Benchmark pipeline and CLI |
 
-## Ablation Study
-python run_ablation.py
+## Results
 
+Mean of 5 runs per model and dataset, from `results/benchmark_summary.csv` (best per row in bold). FID and precision/recall are in the same file.
 
-## Key Innovations
+MMD (lower is better)
 
-1. Bifurcation-Aware Generation: Models learn to generate data that follows dynamical system principles
-2. Coupled Oscillator Dynamics: Captures complex periodic and quasi-periodic behaviors
-3. Multi-Scale Processing: Handles datasets with varying lengths and dynamics
-4. Comprehensive Evaluation: 10+ metrics for thorough assessment
-5. Statistical Rigor: Multiple runs with significance testing
+| Dataset | Vanilla GAN | WGAN | WGAN-GP | TTS-GAN | **BifurcationGAN** |
+|---|---|---|---|---|---|
+| BasicMotions | 0.101 | 0.094 | 0.085 | 0.061 | **0.010** |
+| ERing | **0.036** | 0.581 | 0.303 | 0.175 | 0.042 |
+| EigenWorms | **0.007** | 0.284 | 0.265 | 0.219 | 0.082 |
+| Epilepsy | **0.013** | 0.336 | 0.043 | 0.144 | 0.020 |
+| FingerMovements | **0.000** | 0.010 | 0.017 | 0.107 | 0.001 |
+| HandMovementDirection | **0.028** | 0.401 | 0.092 | 0.213 | 0.119 |
+| Handwriting | 0.022 | 0.060 | 0.100 | 0.094 | **0.000** |
+| Heartbeat | 0.028 | **0.002** | 0.186 | 0.187 | 0.138 |
+| JapaneseVowels | **0.000** | 0.000 | 0.065 | 0.000 | 0.000 |
+| LSST | **0.051** | 0.451 | 0.351 | 0.258 | 0.371 |
+| Libras | **0.004** | 0.267 | 0.090 | 0.173 | 0.110 |
+| Lightning7 | 0.072 | 0.248 | 0.233 | 0.206 | **0.037** |
+| MotorImagery | 0.037 | 0.345 | 0.056 | 0.088 | **0.004** |
+| NATOPS | **0.000** | 0.000 | 0.000 | 0.000 | 0.000 |
+| Plane | **0.000** | 0.000 | 0.040 | 0.055 | 0.000 |
+| *Mean* | *0.027* | *0.205* | *0.128* | *0.132* | *0.062* |
 
+Quality score (higher is better)
 
-## Requirements
-# Core dependencies
-torch>=1.9.0
-torchvision>=0.10.0
-numpy>=1.19.0
-pandas>=1.3.0
-scipy>=1.7.0
-scikit-learn>=0.24.0
+| Dataset | Vanilla GAN | WGAN | WGAN-GP | TTS-GAN | **BifurcationGAN** |
+|---|---|---|---|---|---|
+| BasicMotions | **0.647** | 0.622 | 0.640 | 0.643 | 0.646 |
+| ERing | 0.618 | **0.664** | 0.657 | 0.656 | 0.654 |
+| EigenWorms | 0.642 | 0.659 | **0.671** | 0.620 | 0.653 |
+| Epilepsy | 0.593 | 0.644 | 0.627 | 0.656 | **0.658** |
+| FingerMovements | 0.591 | 0.606 | 0.634 | **0.660** | 0.623 |
+| HandMovementDirection | 0.598 | 0.629 | 0.640 | **0.649** | 0.644 |
+| Handwriting | 0.600 | 0.621 | 0.634 | **0.654** | 0.644 |
+| Heartbeat | 0.643 | 0.629 | 0.669 | **0.673** | 0.666 |
+| JapaneseVowels | 0.609 | 0.604 | **0.644** | 0.634 | 0.635 |
+| LSST | 0.655 | **0.681** | 0.660 | 0.620 | 0.655 |
+| Libras | 0.553 | 0.628 | 0.623 | **0.673** | 0.671 |
+| Lightning7 | 0.645 | 0.652 | 0.666 | **0.672** | 0.655 |
+| MotorImagery | 0.603 | 0.660 | 0.633 | **0.667** | 0.614 |
+| NATOPS | 0.580 | 0.593 | 0.633 | **0.636** | 0.632 |
+| Plane | 0.594 | 0.611 | 0.632 | **0.665** | 0.601 |
+| *Mean* | *0.611* | *0.634* | *0.644* | *0.652* | *0.643* |
 
-# Visualization
-matplotlib>=3.4.0
-seaborn>=0.11.0
+## The BifurcationGAN family
 
-# Progress and utilities
-tqdm>=4.62.0
+| Repository | What it contains |
+|---|---|
+| [Oscillatory-BifurcationGAN](https://github.com/avokhuese/Oscillatory-BifurcationGAN) | OB-GAN (coupled oscillators + Hopf dynamics), 6 baselines, ablation and training-dynamics studies |
+| [Univariate-BifurcationGAN](https://github.com/avokhuese/Univariate-BifurcationGAN) | BifurcationGAN benchmark on 15 univariate aeon datasets, incl. a Diffusion-TS comparison |
+| [Multivariate-BifurcationGAN](https://github.com/avokhuese/Multivariate-BifurcationGAN) | BifurcationGAN benchmark on 15 multivariate aeon datasets |
+| [bifurcationGAN](https://github.com/avokhuese/bifurcationGAN) | Original exploratory notebook and pretrained weights |
 
-# Dataset loading
-aeon>=0.6.0
+## Citation
 
-# Optional
-plotly>=5.3.0  # Interactive visualizations
-psutil>=5.8.0  # System monitoring
-jupyter>=1.0.0 # Notebook support
-
-
-## For the datasets, please cite the aeon library
-@article{aeon24jmlr,
-  author  = {Matthew Middlehurst and Ali Ismail-Fawaz and Antoine Guillaume and Christopher Holder and David Guijo-Rubio and Guzal Bulatova and Leonidas Tsaprounis and Lukasz Mentel and Martin Walter and Patrick Sch{{\"a}}fer and Anthony Bagnall},
-  title   = {aeon: a Python Toolkit for Learning from Time Series},
-  journal = {Journal of Machine Learning Research},
-  year    = {2024},
-  volume  = {25},
-  number  = {289},
-  pages   = {1--10},
-  url     = {http://jmlr.org/papers/v25/23-1444.html}
+```bibtex
+@article{victor2025bifurcationgan,
+  title  = {BifurcationGAN: Dynamical Systems-Inspired Generative Models for Robust Time-Series Augmentation},
+  author = {Victor, Alexander Okhuese and Ali, Muhammad Intizar},
+  year   = {2025}
 }
 
+@article{aeon24jmlr,
+  author  = {Middlehurst, Matthew and others},
+  title   = {aeon: a Python Toolkit for Learning from Time Series},
+  journal = {Journal of Machine Learning Research},
+  year    = {2024}, volume = {25}, number = {289}
+}
+```
 
-# Contact
-For questions or collaborations
+## Commercial use
 
-- Email: avokhuese@gmail.com or alexander.victor4@mail.dcu.ie
-- Github: @avokhuese
+The code is released under the licence in this repository. For production use (hosted training, a maintained Python package, privacy/fidelity reporting, or a paid pilot on your own data), contact the author via the [GitHub profile](https://github.com/avokhuese).
+
+Licence: MIT (see `Licence.txt`).

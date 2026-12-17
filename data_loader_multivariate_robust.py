@@ -447,7 +447,7 @@ def create_robust_dataloaders(dataset_info: Dict, config) -> Tuple[DataLoader, D
 
 def test_data_loading():
     """Test function to verify data loading works"""
-    from config_univariate import config
+    from config_multivariate import config
     
     # Test with a few datasets
     test_datasets = ['ECG5000', 'FordB', 'CBF']

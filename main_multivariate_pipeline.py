@@ -16,13 +16,13 @@ os.environ['PYTHONWARNINGS'] = 'ignore'
 #from tqdm import tqdm
 warnings.filterwarnings('ignore')
 
-from config_univariate import config
+from config_multivariate import config
 from debug_dataset import DatasetDebugger, analyze_dataset_complexity
-#from data_loader_univariate_fixed import load_and_reshape_aeon_datasets, safe_prepare_dataset
-from gan_framework_univariate import create_gan_framework
-from evaluation_univariate import UnivariateTimeSeriesEvaluator, evaluate_model_performance
-from baseline_models_univariate import create_baseline_model
-from data_loader_univariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
+#from data_loader_multivariate_fixed import load_and_reshape_aeon_datasets, safe_prepare_dataset
+from gan_framework_multivariate import create_gan_framework
+from evaluation_multivariate import UnivariateTimeSeriesEvaluator, evaluate_model_performance
+from baseline_models_multivariate import create_baseline_model
+from data_loader_multivariate_fixed import load_datasets_for_pipeline, safe_prepare_dataset
 # Add at the top of the file
 import atexit
 import gc

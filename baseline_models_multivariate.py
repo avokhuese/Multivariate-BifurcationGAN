@@ -3,7 +3,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 import numpy as np
 from typing import Tuple, List, Optional, Dict, Any
-from config_univariate import config
+from config_multivariate import config
 
 # ===================== SIGNATURE TRANSFORM UTILITIES =====================
 
@@ -664,31 +664,31 @@ def create_baseline_model(model_type: str, config: Any):
             return _wrap_baseline_gan(gan, config)
     
     elif model_type == "wgan_gp":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("wgan_gp", config)
     
     elif model_type == "tts_gan":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("tts_gan", config)
     
     elif model_type == "tts_wgan_gp":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("tts_wgan_gp", config)
     
     elif model_type == "sig_wgan":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("sig_wgan", config)
     
     elif model_type == "sig_cwgan":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("sig_cwgan", config)
     
     elif model_type == "bifurcation_gan":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("bifurcation_gan", config)
     
     elif model_type == "oscillatory_bifurcation_gan":
-        from gan_framework_univariate import AdvancedUnivariateGAN
+        from gan_framework_multivariate import AdvancedUnivariateGAN
         return AdvancedUnivariateGAN("oscillatory_bifurcation_gan", config)
     
     else:
@@ -734,31 +734,31 @@ def _wrap_baseline_gan(gan_instance, config):
 
     
 #     elif model_type == "wgan_gp":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("wgan_gp", config)
     
 #     elif model_type == "tts_gan":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("tts_gan", config)
     
 #     elif model_type == "tts_wgan_gp":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("tts_wgan_gp", config)
     
 #     elif model_type == "sig_wgan":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("sig_wgan", config)
     
 #     elif model_type == "sig_cwgan":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("sig_cwgan", config)
     
 #     elif model_type == "bifurcation_gan":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("bifurcation_gan", config)
     
 #     elif model_type == "oscillatory_bifurcation_gan":
-#         from gan_framework_univariate import AdvancedUnivariateGAN
+#         from gan_framework_multivariate import AdvancedUnivariateGAN
 #         return AdvancedUnivariateGAN("oscillatory_bifurcation_gan", config)
     
 #     else:
